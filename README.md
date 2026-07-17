@@ -2,7 +2,13 @@
 
 A modern and responsive task management application built with React and Tailwind CSS. The application allows users to create, edit, delete, search, filter, and organize tasks efficiently. Data is stored using the browser's Local Storage, ensuring tasks remain available even after refreshing the page.
 
- Features
+*Demo Video*
+
+
+https://github.com/user-attachments/assets/be74b8f5-5772-4c48-a948-7e0fa400aaeb
+
+
+Features
 
 * Add new tasks
 * Edit existing tasks
