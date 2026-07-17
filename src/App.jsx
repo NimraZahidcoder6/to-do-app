@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import Navbar from './components/Navbar'
 import Dashboard from './components/Dashboard'
 import TodoForm from './components/TodoForm'
@@ -8,58 +8,16 @@ import Filter from './components/Filter'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import './App.css'
 
-function todayPlus(days, hour, minute) {
-  const d = new Date()
-  d.setDate(d.getDate() + days)
-  const date = d.toISOString().slice(0, 10)
-  const time = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
-  return { date, time }
-}
 
-const seed1 = todayPlus(0, 17, 0)
-const seed2 = todayPlus(0, 9, 30)
-const seed3 = todayPlus(2, 14, 0)
+
 
 // Default sample data shown when Local Storage is empty
-const SEED = [
-  {
-    id: crypto.randomUUID(),
-    text: 'Submit project proposal',
-    priority: 'high',
-    completed: false,
-    dueDate: seed1.date,
-    dueTime: seed1.time,
-  },
-  {
-    id: crypto.randomUUID(),
-    text: 'Morning standup call',
-    priority: 'medium',
-    completed: true,
-    dueDate: seed2.date,
-    dueTime: seed2.time,
-  },
-  {
-    id: crypto.randomUUID(),
-    text: 'Review design feedback',
-    priority: 'low',
-    completed: false,
-    dueDate: seed3.date,
-    dueTime: seed3.time,
-  },
-  {
-    id: crypto.randomUUID(),
-    text: 'Read the onboarding docs',
-    priority: 'low',
-    completed: false,
-    dueDate: '',
-    dueTime: '',
-  },
-]
+
 
 export default function App() {
 
   // Stores all todos in Local Storage
-  const [todos, setTodos] = useLocalStorage('daybook-todos', SEED)
+  const [todos, setTodos] = useLocalStorage('daybook-todos')
 
   // Stores search text
   const [search, setSearch] = useState('')
