@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Navbar from './components/Navbar'
 import Dashboard from './components/Dashboard'
 import TodoForm from './components/TodoForm'
@@ -144,40 +145,43 @@ export default function App() {
   }, [todos, filter, search])
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
+      <div className="min-h-screen flex flex-col">
 
-      <Navbar />
+        <Navbar />
 
-      <main className="flex-1 max-w-3xl w-full mx-auto px-5 sm:px-8 py-8 flex flex-col gap-6">
+        <main className="flex-1 max-w-3xl w-full mx-auto px-5 sm:px-8 py-8 flex flex-col gap-6">
 
-        <Dashboard todos={todos} />
+          <Dashboard todos={todos} />
 
-        <TodoForm onAdd={addTodo} />
+          <TodoForm onAdd={addTodo} />
 
-        <div className="flex flex-col sm:flex-row gap-2.5">
-          <SearchBar value={search} onChange={setSearch} />
-          <Filter current={filter} onChange={setFilter} />
-        </div>
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <SearchBar value={search} onChange={setSearch} />
+            <Filter current={filter} onChange={setFilter} />
+          </div>
 
-        {/* READ OPERATION
-            TodoList reads every task from visibleTodos
-            and displays them using TodoItem components */}
-        <TodoList
-          todos={visibleTodos}
-          onToggle={toggleTodo}
-          onDelete={deleteTodo}
-          onEdit={editTodo}
-          hasAnyTodos={todos.length > 0}
-        />
+          {/* READ OPERATION
+              TodoList reads every task from visibleTodos
+              and displays them using TodoItem components */}
+          <TodoList
+            todos={visibleTodos}
+            onToggle={toggleTodo}
+            onDelete={deleteTodo}
+            onEdit={editTodo}
+            hasAnyTodos={todos.length > 0}
+          />
 
-      </main>
+        </main>
 
-      <footer className="py-6 text-center">
-        <p className="font-mono text-[11px] text-ink/35 tracking-wide">
-          plan it, then do it
-        </p>
-      </footer>
+        <footer className="py-6 text-center">
+          <p className="font-mono text-[11px] text-ink/35 tracking-wide">
+            plan it, then do it
+          </p>
+        </footer>
 
-    </div>
+      </div>
+      <SpeedInsights />
+    </>
   )
 }
