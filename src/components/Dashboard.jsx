@@ -16,7 +16,7 @@ export default function Dashboard({ todos }) {
   ]
 
   return (
-    <div className="bg-pink-900 rounded-2xl border border-line shadow-soft p-5 sm:p-6">
+    <div className="bg-white-900 rounded-2xl border border-line shadow-soft p-5 sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-display font-semibold text-lg text-ink">Overviews</h2>
         <span className="font-mono text-xs text-ink/50">{percent}% complete</span>
