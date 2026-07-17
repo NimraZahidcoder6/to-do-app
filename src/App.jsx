@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Navbar from './components/Navbar'
 import Dashboard from './components/Dashboard'
 import TodoForm from './components/TodoForm'
@@ -178,6 +179,7 @@ export default function App() {
         </p>
       </footer>
 
+      <SpeedInsights />
     </div>
   )
 }
